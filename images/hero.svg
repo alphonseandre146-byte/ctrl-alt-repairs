@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-labelledby="title desc">
+<title id="title">TechFix computer repair illustration</title><desc id="desc">A desktop monitor, laptop and repair tools on a blue background.</desc>
+<defs><linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20d5ff"/><stop offset="1" stop-color="#1685d5"/></linearGradient><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9f8ff"/><stop offset="1" stop-color="#9dbbd7"/></linearGradient></defs>
+<circle cx="360" cy="260" r="220" fill="#1c4268" opacity=".55"/><circle cx="570" cy="95" r="28" fill="#08b9ed" opacity=".8"/><circle cx="120" cy="380" r="18" fill="#08b9ed" opacity=".55"/>
+<rect x="155" y="85" width="405" height="280" rx="24" fill="#dcebf7"/><rect x="173" y="103" width="369" height="240" rx="12" fill="#10233c"/><rect x="190" y="120" width="335" height="205" rx="7" fill="url(#screen)"/>
+<path d="M260 265l62-64 48 44 64-79 55 59v100H190V284z" fill="#d7f7ff" opacity=".8"/><circle cx="355" cy="365" r="7" fill="#6c879f"/><path d="M290 365h135l25 48H265z" fill="url(#base)"/>
+<rect x="95" y="385" width="250" height="18" rx="9" fill="#d5e9f7"/><rect x="120" y="345" width="200" height="40" rx="8" fill="#edf8ff"/><path d="M135 357h170" stroke="#8aa9c5" stroke-width="5" stroke-linecap="round"/><path d="M135 372h120" stroke="#8aa9c5" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(480 300) rotate(-18)"><path d="M28 0a34 34 0 0 0 43 43l80 80a15 15 0 0 0 21-21L92 65A34 34 0 0 0 49 22l19 19-23 23-19-19A34 34 0 0 0 28 0z" fill="#08b9ed" stroke="#d8f7ff" stroke-width="7"/></g>
+<g transform="translate(90 120) rotate(18)"><rect x="0" y="0" width="24" height="125" rx="12" fill="#f2c46d"/><path d="M12 0v-28" stroke="#f2c46d" stroke-width="10" stroke-linecap="round"/><path d="M12 125v35" stroke="#d9eafa" stroke-width="10" stroke-linecap="round"/></g>
+<path d="M565 420l28-28 28 28-28 28z" fill="#08b9ed" opacity=".9"/><path d="M70 260l12-12 12 12-12 12z" fill="#e9f8ff" opacity=".8"/>
+</svg>
