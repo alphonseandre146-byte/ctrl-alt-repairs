@@ -30,4 +30,6 @@ function verify_csrf(): void {
         exit("Your form session could not be verified. Please go back and try again.");
     }
 }
-?>
+
+function is_admin(): bool { global $pdo; if (!is_logged_in()) return false; try {$s=$pdo->prepare('SELECT 1 FROM admin_users WHERE user_id=?');$s->execute([$_SESSION['user_id']]);return (bool)$s->fetchColumn();}catch(PDOException $e){return false;} }
+function require_admin(): void {require_login();if(!is_admin()){http_response_code(403);exit('Administrator access required.');}}

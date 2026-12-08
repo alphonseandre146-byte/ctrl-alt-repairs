@@ -32,8 +32,8 @@ include __DIR__ . "/includes/header.php";
       <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
       <div class="form-group"><label for="subject">Subject</label><input id="subject" name="subject" type="text" maxlength="150" value="<?php echo e($subject); ?>" required></div>
       <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" rows="6" maxlength="5000" required><?php echo e($message); ?></textarea></div>
-      <p class="rv-count" id="messageCount" aria-live="off">0 / 5000 characters</p><button class="btn" type="submit">Send Message ↗</button>
+      <p class="rv-count" id="messageCount" aria-live="off">0 / 5000 characters</p><button class="btn" type="submit">Send Message</button>
     </form>
   </div>
 </div></section>
-<section class="section"><div class="container rv-steps"><article><h3>Need a repair?</h3><a href="dashboard.php">Submit a request ↗</a></article><article><h3>Track your device</h3><a href="systemx.php#tracking">Open tracking ↗</a></article><article><h3>Prefer an appointment?</h3><a href="systemx.php#booking">Request a slot ↗</a></article></div></section><script>const msg=document.getElementById("message"), count=document.getElementById("messageCount");function updateCount(){count.textContent=msg.value.length+" / 5000 characters";}msg.addEventListener("input",updateCount);updateCount();</script><?php include __DIR__ . "/includes/footer.php"; ?>
+<section class="section"><div class="container rv-steps"><article><h3>Need a repair?</h3><a href="dashboard.php">Submit a request</a></article><article><h3>Track your device</h3><a href="systemx.php#tracking">Open tracking</a></article><article><h3>Prefer an appointment?</h3><a href="appointments.php">Request a slot</a></article></div></section><script>const msg=document.getElementById("message"), count=document.getElementById("messageCount");function updateCount(){count.textContent=msg.value.length+" / 5000 characters";}msg.addEventListener("input",updateCount);updateCount();</script><?php include __DIR__ . "/includes/footer.php"; ?>

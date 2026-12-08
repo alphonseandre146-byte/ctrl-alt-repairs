@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=neon3">
   <script src="js/script.js?v=final1" defer></script>
-  <link rel="stylesheet" href="css/systemx.css?v=1"><link rel="stylesheet" href="css/revamp.css?v=final1"><script src="js/systemx.js?v=1" defer></script>
+  <link rel="stylesheet" href="css/systemx.css?v=1"><link rel="stylesheet" href="css/revamp.css?v=final1"><script src="js/systemx.js?v=2" defer></script>
   <noscript><style>#systemLoader{display:none!important}</style></noscript>
 </head>
 <body class="page-<?php echo e(strtolower($pageTitle ?? "home")); ?>">
@@ -23,7 +23,7 @@
     <p class="hud-label">◈ &nbsp; SYSTEM INTERFACE / 001</p><div class="hud-line"></div>
     <div class="hud-instrument" aria-hidden="true"><span>SYS<br><span id="hudSys">100%</span></span><div class="hud-orb">X</div><span>NET<br>ONLINE</span></div>
     <div class="hud-phase"><div id="hudLoading" hidden><h2>System loading</h2><div class="loader-track"><span id="loaderProgress"></span></div><p id="loaderPercent" role="status">0%</p></div><div id="hudGreeting"><h2 id="welcomeTitle">Welcome to<strong>SYSTEM X</strong></h2><div class="hud-line"></div>
-    <button class="hud-enter" id="welcomeEnter" type="button">ENTER SYSTEM ↗</button></div></div>
+    <button class="hud-enter" id="welcomeEnter" type="button">ENTER SYSTEM</button></div></div>
     <div class="hud-status"><span>● SYSTEM ONLINE</span><span>V.2.0 / READY</span></div>
   </div><div class="hud-beam" aria-hidden="true"></div>
 </div>
@@ -39,7 +39,7 @@
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
       <a href="index.php">Home</a><a href="about.php">About</a><a href="services.php">Services</a><a href="contact.php">Contact</a>
       <?php if (is_logged_in()): ?>
-        <a href="dashboard.php">Dashboard</a><a href="systemx.php">SYSTEM X</a>
+        <a href="appointments.php">Appointments</a><a href="dashboard.php">Dashboard</a><?php if(is_admin()):?><a href="admin.php">Admin</a><?php endif;?><a href="systemx.php">SYSTEM X</a>
         <form action="logout.php" method="POST" class="logout-form"><input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>"><button class="nav-logout" type="submit">Logout</button></form>
       <?php else: ?>
         <a href="login.php">Login</a><a class="nav-cta" href="register.php">Create Account</a>

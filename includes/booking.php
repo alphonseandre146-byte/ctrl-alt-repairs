@@ -1,0 +1,7 @@
+<?php
+require_once __DIR__.'/functions.php';
+date_default_timezone_set('America/Grenada');
+function valid_day($day): bool {if(!is_string($day))return false;$d=DateTimeImmutable::createFromFormat('!Y-m-d',$day);return $d && $d->format('Y-m-d')===$day && $day>=date('Y-m-d') && $day<=date('Y-m-d',strtotime('+90 days')) && $d->format('N')!=7;}
+function slots(): array {return ['09:00','10:00','11:00','13:00','14:00','15:00','16:00'];}
+function availability($day): array {global $pdo;if(!valid_day($day))return []; $s=$pdo->prepare('SELECT slot FROM booking_slots WHERE day=? AND (blocked=1 OR appointment_id IS NOT NULL)');$s->execute([$day]);$busy=array_map(fn($x)=>substr($x,0,5),$s->fetchAll(PDO::FETCH_COLUMN));return array_values(array_filter(slots(),fn($t)=>!in_array($t,$busy,true)&& "$day $t">date('Y-m-d H:i')));}
+function cancel_booking($id,$admin=false): void {global $pdo;$pdo->beginTransaction();try{$s=$pdo->prepare('SELECT id FROM systemx_appointments WHERE id=? AND status IN (\'Confirmed\',\'Requested\')'.($admin?'':' AND user_id=?').' FOR UPDATE');$s->execute($admin?[$id]:[$id,$_SESSION['user_id']]);if($s->fetchColumn()){$pdo->prepare("UPDATE systemx_appointments SET status='Cancelled' WHERE id=?")->execute([$id]);$pdo->prepare('UPDATE booking_slots SET appointment_id=NULL WHERE appointment_id=?')->execute([$id]);}$pdo->commit();}catch(Throwable $e){$pdo->rollBack();throw $e;}}

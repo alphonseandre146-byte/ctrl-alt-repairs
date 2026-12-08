@@ -1,0 +1,7 @@
+SYSTEM X 2.0 — setup
+Back up your existing project and database first. Copy your existing includes/ca.pem if using Aiven. Configure DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD as before; no cloud credentials are bundled.
+Existing installation: run database/upgrade-v2.sql once after confirming database/systemx.sql has already been imported. Fresh installation: run database/techfix.sql, database/systemx.sql, then database/upgrade-v2.sql in that order.
+Register or use your existing account, then run this SQL with YOUR actual email substituted:
+INSERT IGNORE INTO admin_users(user_id) SELECT id FROM users WHERE email='YOUR_EMAIL_HERE';
+Log in and open Admin. No public admin registration.
+Booking uses a database row lock and unique date/time key. Existing duplicate legacy appointments are preserved; review them manually in Admin. Availability refreshes every 10 seconds. Default schedule Mon-Sat 9–12 and 1–5, Grenada time, 90-day horizon. Individual slots can be blocked. Cancellation releases the reservation. Rescheduling currently requires cancellation and a new booking. Existing repair tracking stays in SYSTEM X. Message read state is set manually. No email delivery is added beyond existing Formspree and mailto. PHP and JS syntax checked; live database/browser integration not tested here.
