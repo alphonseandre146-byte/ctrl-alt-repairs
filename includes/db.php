@@ -1,9 +1,9 @@
 <?php
-$host = getenv("DB_HOST") ?: "localhost";
-$port = getenv("DB_PORT") ?: "3306";
+$host = getenv("DB_HOST") ?: "mysql-3460cc7c-alphonseandre146-6a04.a.aivencloud.com";
+$port = getenv("DB_PORT") ?: "17943";
 $dbname = getenv("DB_NAME") ?: "ctrl+alt+repairs_db";
-$username = getenv("DB_USER") ?: "root";
-$password = getenv("DB_PASSWORD") ?: ""; // Default XAMPP setup. Change this if your MySQL root account has a password.
+$username = getenv("DB_USER") ?: "avnadmin";
+$password = getenv("DB_PASSWORD") ?: "AVNS_eGrdE1E4wTNxqA65FrE"; // Default XAMPP setup. Change this if your MySQL root account has a password.
 
 try {
     $pdo = new PDO(
